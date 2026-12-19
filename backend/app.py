@@ -1,7 +1,12 @@
 # Import necessary libraries
+from pathlib import Path
+
 from flask import Flask, request, jsonify
+from dotenv import load_dotenv
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 # Import RAG utility functions
 from rag_utils import retrieve, rag
